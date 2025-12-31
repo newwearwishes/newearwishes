@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Kernel Status</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00FF00;
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh;
+            margin: 0;
+            padding: 30px;
+            overflow: hidden; /* Prevents scrolling */
+            text-shadow: 0 0 5px #00FF00;
+            cursor: none; 
+            user-select: none;
+            touch-action: none; /* Disables mobile gestures like zoom/pan */
+        }
+
+        #terminal {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .error { color: #ff0000; text-shadow: 0 0 8px #ff0000; font-weight: bold; }
+        .warning { color: #ffff00; text-shadow: 0 0 5px #ffff00; }
+
+        #final-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(10, 10, 10, 0.98);
+            border: 4px solid #ff0000;
+            padding: 10px 10px;
+            z-index: 100;
+            width: 85%;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+            border-radius: 15px;
+        }
+
+        /* CRT Scanline effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            z-index: 2;
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal"></div>
+
+    <div id="final-message">
+        <h1 class="error">⚠️ SYSTEM LOCK ⚠️</h1>
+        <p style="color: white;">Unauthorized apk access confirmed.</p>
+        <p style="color: #00FF00;">UPI/Bank Data: <span style="color: white;">FETCHED</span></p>
+        <hr style="border: 0.5px solid #444; margin: 20px 0;">
+        <h2 style="color: #00FF00;">GOTCHA! </h2>
+        <h1 style="color: white;">You Fooled</h1>
+        <p style="color: #888;">You have been hacked!</p>
+    </div>
+
+    <script>
+        // --- MOBILE & DESKTOP LOCKDOWN ---
+
+        // Block Right Click
+        document.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Block Mouse Clicks
+        document.addEventListener('mousedown', e => e.preventDefault(), true);
+
+        // BLOCK MOBILE TOUCH (Freezes the screen)
+        document.addEventListener('touchstart', e => {
+            if (finalMessage.style.display !== 'block') {
+                e.preventDefault(); 
+            }
+        }, { passive: false });
+
+        document.addEventListener('touchmove', e => {
+            e.preventDefault();
+        }, { passive: false });
+
+        // Block Keys
+        document.onkeydown = () => false;
+
+        // --- ANIMATION ---
+        const terminal = document.getElementById('terminal');
+        const finalMessage = document.getElementById('final-message');
+
+        const logs = [
+            "> [SYSTEM] New APK detected...",
+            "> [SYSTEM] Granting root permissions...",
+            "> Accessing /system/bin/bank_data...",
+            "> <span class='warning'>[!] Firewall bypassed.</span>",
+            "> Fetching SMS for OTP interception...",
+            "> Extracting contact list...",
+            "> Synchronizing with cloud_server_01...",
+            "> Progress: 20%...",
+            "> Progress: 50%...",
+            "> Progress: 85%...",
+            "> Progress: 100%",
+            "> <span class='error'>[CRITICAL] DATA EXFILTRATION COMPLETE.</span>",
+            "> Deleting Android_Manifest.xml...",
+            "> Encrypting user files..."
+        ];
+
+        let i = 0;
+        function typeLog() {
+            if (i < logs.length) {
+                const line = document.createElement('div');
+                line.innerHTML = logs[i];
+                terminal.appendChild(line);
+                i++;
+                window.scrollTo(0, document.body.scrollHeight);
+                setTimeout(typeLog, Math.random() * 1200 + 1000); // Super slow for suspense
+            } else {
+                setTimeout(() => {
+                    finalMessage.style.display = 'block';
+                    // Allow touch again so they can interact with the "Gotcha" message
+                    document.body.style.touchAction = 'auto';
+                }, 2000);
+            }
+        }
+
+        setTimeout(typeLog, 2000);
+    </script>
+</body>
+</html>
+
